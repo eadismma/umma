@@ -1,5 +1,91 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/catalogo.html",
+      "destination": "/catalogo",
+      "permanent": true
+    },
+    {
+      "source": "/hst.html",
+      "destination": "/curso/hst",
+      "permanent": true
+    },
+    {
+      "source": "/grh.html",
+      "destination": "/curso/grh",
+      "permanent": true
+    },
+    {
+      "source": "/ISO9001.html",
+      "destination": "/curso/iso9001",
+      "permanent": true
+    },
+    {
+      "source": "/ISO14001.html",
+      "destination": "/curso/iso14001",
+      "permanent": true
+    },
+    {
+      "source": "/ISO45001.html",
+      "destination": "/curso/iso45001",
+      "permanent": true
+    },
+    {
+      "source": "/ISO19011.html",
+      "destination": "/curso/iso19011",
+      "permanent": true
+    },
+    {
+      "source": "/FORM.html",
+      "destination": "/entrar",
+      "permanent": true
+    },
+    {
+      "source": "/termos.html",
+      "destination": "/termos",
+      "permanent": true
+    },
+    {
+      "source": "/privacidade.html",
+      "destination": "/privacidade",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/entrar",
+      "destination": "/app"
+    },
+    {
+      "source": "/painel",
+      "destination": "/app"
+    },
+    {
+      "source": "/professor",
+      "destination": "/app"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app"
+    },
+    {
+      "source": "/verificar/:code",
+      "destination": "/app"
+    },
+    {
+      "source": "/curso/:slug/aula",
+      "destination": "/app"
+    },
+    {
+      "source": "/curso/:slug/aula/:lessonId",
+      "destination": "/app"
+    }
   ]
 }

@@ -21,6 +21,13 @@ import type {
   PlatformSettings
 } from '../types/lms';
 
+export interface CatalogSnapshot {
+  courses: Course[];
+  modules: CourseModule[];
+  lessons: CourseLesson[];
+  settings?: PlatformSettings;
+}
+
 export const useCatalogStore = defineStore('catalog', () => {
   const seedCurriculum = buildSeedCurriculum();
 
@@ -57,6 +64,14 @@ export const useCatalogStore = defineStore('catalog', () => {
     return lessons.value
       .filter((l) => l.moduleId === moduleId)
       .sort((a, b) => a.moduleOrder - b.moduleOrder);
+  }
+
+  // Catálogo usado para gerar o HTML, para o primeiro ecrã do navegador ser igual.
+  function applySnapshot(snapshot: CatalogSnapshot): void {
+    courses.value = snapshot.courses;
+    modules.value = snapshot.modules;
+    lessons.value = snapshot.lessons;
+    if (snapshot.settings) settings.value = snapshot.settings;
   }
 
   async function loadCatalog(force = false): Promise<void> {
@@ -108,6 +123,7 @@ export const useCatalogStore = defineStore('catalog', () => {
     getModulesForCourse,
     getLessonsForCourse,
     getLessonsForModule,
-    loadCatalog
+    loadCatalog,
+    applySnapshot
   };
 });

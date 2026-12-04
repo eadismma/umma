@@ -33,8 +33,11 @@
           <img
             :src="DONDZA_HERO_IMAGE_URL"
             alt="Profissionais moçambicanos em formação"
+            fetchpriority="high"
+            width="1200"
+            height="800"
             referrerpolicy="no-referrer"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover lg:max-h-[460px]"
           />
         </div>
       </div>
