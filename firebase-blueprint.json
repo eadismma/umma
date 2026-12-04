@@ -1,0 +1,385 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Conta de utilizador da plataforma Dondza Educacional.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "status": { "type": "string", "enum": ["pending", "active", "rejected", "suspended"] },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "assignedCourseIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "status", "assignedCourseIds", "createdAt", "updatedAt"]
+    },
+    "StudentCounter": {
+      "title": "StudentCounter",
+      "description": "Contador sequencial atómico para números de estudante DONDZA0001.",
+      "type": "object",
+      "properties": {
+        "lastNumber": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lastNumber", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Curso da plataforma Dondza Educacional.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["operacoes", "negocios", "iso"] },
+        "badge": { "type": "string", "maxLength": 40 },
+        "priceMzn": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "integer" },
+        "studentsCount": { "type": "integer" },
+        "durationHours": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 80000 },
+        "outcomes": { "type": "array" },
+        "requirements": { "type": "string", "maxLength": 600 },
+        "audience": { "type": "array" },
+        "topics": { "type": "array" },
+        "passingScore": { "type": "integer" },
+        "maxAttempts": { "type": "integer" },
+        "previewYoutubeId": { "type": "string", "maxLength": 32 },
+        "accessDurationMinutes": { "type": "integer" },
+        "studyGuideUrl": { "type": "string", "maxLength": 600 },
+        "studyGuideTitle": { "type": "string", "maxLength": 150 },
+        "finalAssessmentType": { "type": "string", "enum": ["quiz", "assignment"] },
+        "finalAssignmentTitle": { "type": "string", "maxLength": 200 },
+        "finalAssignmentInstructions": { "type": "string", "maxLength": 4000 },
+        "teacherIds": { "type": "array" },
+        "published": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "category", "priceMzn", "durationHours", "passingScore", "maxAttempts", "published", "order", "createdAt", "updatedAt"]
+    },
+    "Module": {
+      "title": "Module",
+      "description": "Módulo de um curso.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "integer" },
+        "quizId": { "type": "string", "maxLength": 128 },
+        "assessmentType": { "type": "string", "enum": ["quiz", "assignment"] },
+        "assignmentTitle": { "type": "string", "maxLength": 200 },
+        "assignmentInstructions": { "type": "string", "maxLength": 4000 },
+        "assignmentPassingScore": { "type": "integer" },
+        "studyGuideUrl": { "type": "string", "maxLength": 600 },
+        "studyGuideTitle": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "title", "order", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Metadados públicos da aula. Apenas as duas primeiras aulas contêm o identificador gratuito.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "moduleId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "durationSeconds": { "type": "integer" },
+        "globalOrder": { "type": "integer" },
+        "moduleOrder": { "type": "integer" },
+        "isFreePreview": { "type": "boolean" },
+        "freeYoutubeId": { "type": "string", "maxLength": 32 },
+        "prevLessonId": { "type": "string", "maxLength": 128 },
+        "prevModuleQuizId": { "type": "string", "maxLength": 128 },
+        "prevModuleAssignmentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "moduleId", "title", "durationSeconds", "globalOrder", "moduleOrder", "isFreePreview", "createdAt", "updatedAt"]
+    },
+    "LessonVideo": {
+      "title": "LessonVideo",
+      "description": "Identificador privado do vídeo no YouTube para estudantes matriculados e activados.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "youtubeId": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "courseId", "youtubeId", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Pedido de inscrição com referência de pagamento externa e estado de activação.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "studentEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "paymentRef": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "rejected"] },
+        "accessCode": { "type": "string", "maxLength": 20 },
+        "activated": { "type": "boolean" },
+        "accessDurationMinutes": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "activatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentUid", "studentName", "studentEmail", "studentNumber", "courseId", "courseTitle", "paymentRef", "status", "activated", "createdAt", "updatedAt"]
+    },
+    "AccessCode": {
+      "title": "AccessCode",
+      "description": "Código único de 8 caracteres ligado a um estudante e a um curso.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "studentName": { "type": "string", "maxLength": 150 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "enrollmentId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["issued", "activated", "revoked"] },
+        "isManual": { "type": "boolean" },
+        "accessDurationMinutes": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "activatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "studentUid", "courseId", "status", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Progresso sequencial por estudante e por aula.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 150 },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "moduleId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "lessonId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "lessonOrder": { "type": "integer" },
+        "watchedSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "percent": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "courseId", "moduleId", "lessonId", "lessonOrder", "watchedSeconds", "durationSeconds", "percent", "completed", "updatedAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Questionário de módulo ou avaliação final de curso.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "moduleId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["module", "final"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "passingScore": { "type": "integer" },
+        "maxAttempts": { "type": "integer" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "type", "title", "passingScore", "maxAttempts", "questions", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Tentativa de resposta a um questionário ou avaliação final.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 150 },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "moduleId": { "type": "string", "maxLength": 128 },
+        "quizId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "attemptNumber": { "type": "integer" },
+        "score": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "isSummary": { "type": "boolean" },
+        "answers": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "courseId", "quizId", "attemptNumber", "score", "correctCount", "totalQuestions", "passed", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Certificado emitido ao concluir aulas, quizzes e avaliação final.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "studentNumber": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "durationHours": { "type": "integer" },
+        "finalScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["valid", "revoked"] },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "uid", "studentName", "studentNumber", "courseId", "courseTitle", "durationHours", "status", "issuedAt", "updatedAt"]
+    },
+    "HelpRequest": {
+      "title": "HelpRequest",
+      "description": "Pedido de ajuda enviado para a equipa Dondza.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "source": { "type": "string", "enum": ["login", "student", "public"] },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "source", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Definições editáveis pelo administrador (instruções de pagamento, WhatsApp, contactos).",
+      "type": "object",
+      "properties": {
+        "paymentInstructions": { "type": "string", "maxLength": 4000 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "supportEmail": { "type": "string", "maxLength": 254 },
+        "supportPhone": { "type": "string", "maxLength": 80 },
+        "officeAddress": { "type": "string", "maxLength": 250 },
+        "officeHours": { "type": "string", "maxLength": 150 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentInstructions", "whatsappNumber", "supportEmail", "updatedAt"]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Trabalho de investigação submetido por um estudante no final de módulo ou curso.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "moduleId": { "type": "string", "maxLength": 128 },
+        "assignmentId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "scope": { "type": "string", "enum": ["module", "final"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "fileUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["submitted", "approved", "revision"] },
+        "score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 2000 },
+        "reviewedBy": { "type": "string", "maxLength": 150 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "studentName", "courseId", "assignmentId", "scope", "title", "summary", "status", "submittedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis de utilizadores (estudantes, professores e administradores)."
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/StudentCounter" },
+      "description": "Contadores transaccionais para geração sequencial de números de estudante."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Catálogo de cursos."
+    },
+    "/modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/Module" },
+      "description": "Módulos dos cursos."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Metadados públicos das aulas."
+    },
+    "/lessonVideos/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonVideo" },
+      "description": "Identificadores privados do YouTube para aulas pagas."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Inscrições de estudantes com referência de pagamento."
+    },
+    "/accessCodes/{code}": {
+      "schema": { "$ref": "#/entities/AccessCode" },
+      "description": "Códigos de acesso únicos de 8 caracteres."
+    },
+    "/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Progresso por estudante e por aula."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Quizzes de módulo e avaliações finais."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Tentativas de quizzes por estudante."
+    },
+    "/assignmentSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/AssignmentSubmission" },
+      "description": "Submissões e avaliações de trabalhos de investigação por módulo ou curso."
+    },
+    "/certificates/{certificateCode}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Certificados emitidos e verificáveis publicamente por código."
+    },
+    "/helpRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/HelpRequest" },
+      "description": "Pedidos de ajuda enviados à equipa."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Definições gerais da plataforma."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Documento de validação da ligação ao Firestore."
+    }
+  }
+}
