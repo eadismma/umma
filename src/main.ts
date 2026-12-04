@@ -6,7 +6,7 @@ import router from './router';
 import { getFirebaseServices } from './services/firebase';
 import { publishSeedCatalogToFirestore } from './services/seedService';
 import { useAuthStore } from './stores/auth';
-import { useCatalogStore } from './stores/catalog';
+import { useCatalogStore, type CatalogSnapshot } from './stores/catalog';
 import { useLearningStore } from './stores/learning';
 import { timestampToMillis } from './utils/lmsLogic';
 import { registerSW } from 'virtual:pwa-register';
@@ -16,6 +16,10 @@ const app = createApp(App);
 const pinia = createPinia();
 
 app.use(pinia);
+
+const snapshot = (window as unknown as { __CATALOG__?: CatalogSnapshot }).__CATALOG__;
+if (snapshot) useCatalogStore(pinia).applySnapshot(snapshot);
+
 app.use(router);
 
 const authStore = useAuthStore(pinia);
@@ -101,7 +105,9 @@ watch(
 );
 
 catalogStore.loadCatalog();
-authStore.initAuth().then(() => {
+authStore.initAuth();
+// Monta só quando a vista está carregada, para o HTML já visível não piscar.
+router.isReady().then(() => {
   app.mount('#app');
 });
 
